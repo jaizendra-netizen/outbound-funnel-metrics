@@ -1,0 +1,4 @@
+campaign,signals,leads,contacted,replies,positive_replies,meetings
+example-hiring-signal,400,120,100,12,5,3
+example-funding-signal,250,80,60,6,2,1
+example-empty,0,0,0,0,0,0
