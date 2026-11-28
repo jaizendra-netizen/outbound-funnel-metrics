@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>outbound-funnel-metrics | OneGTMLab</title>
+<meta name="description" content="Go CLI that turns per-campaign stage counts (signals, leads, contacted, replies, positive replies, meetings) into conversion rates for every funnel stage.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">outbound-funnel-metrics</h1>
+<p dir="auto">A zero-dependency Go command-line tool that turns stage counts for each outbound campaign into <strong>conversion rates between every stage</strong>,<br>
+from signals in to meetings out. Nothing to connect: export six counts per campaign from your tools into a CSV and run it.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go build -o outbound-funnel-metrics <span class="pl-c1">.</span>
+./outbound-funnel-metrics examples/funnel.csv
+./outbound-funnel-metrics --json examples/funnel.csv</pre></div>
+<p dir="auto">The CSV needs a <code class="notranslate">campaign</code> column plus these six counts (column order does not matter): <code class="notranslate">signals, leads, contacted, replies, positive_replies, meetings</code>.</p>
+<h2 dir="auto">Example (live run, 27 Nov 2026, <code class="notranslate">examples/funnel.csv</code>: fictional counts)</h2>
+<pre class="notranslate"><code class="notranslate">campaign                      to leads        to contacted          to replies to positive_replies         to meetings signals to meetings
+example-hiring-signal               30.0%               83.3%               12.0%               41.7%               60.0%                0.8%
+example-funding-signal               32.0%               75.0%               10.0%               33.3%               50.0%                0.4%
+example-empty                      n/a                 n/a                 n/a                 n/a                 n/a                 n/a
+TOTAL                            30.8%               80.0%               11.3%               38.9%               57.1%                0.6%
+</code></pre>
+<p dir="auto">Each rate is the count at that stage divided by the count at the stage before it. <code class="notranslate">signals to meetings</code> is the end-to-end rate.<br>
+A zero denominator prints <code class="notranslate">n/a</code> instead of a misleading 0%. The <code class="notranslate">TOTAL</code> row sums the counts first and then divides, so it is not an average of the rows.</p>
+<h2 dir="auto">Checks</h2>
+<p dir="auto">If a later stage is larger than the one before it (for example more leads than signals), the tool prints a warning on stderr and exits 1:<br>
+that is usually a definition problem (two tools counting different things) rather than a result. Bad input (a missing column, a negative or non-numeric count) exits 2.</p>
+<h2 dir="auto">Read this alongside</h2>
+<p dir="auto">The OneGTMLab write-up of the system these stages come from, signals in and meetings out, is here: <a href="https://www.onegtmlab.dev/gtm-stack">The Signal-Based Outbound System</a>.<br>
+Glossary background: <a href="https://www.onegtmlab.dev/glossary/conversion-rate">conversion rate</a>,<br>
+<a href="https://www.onegtmlab.dev/glossary/sales-pipeline">sales pipeline</a> and <a href="https://www.onegtmlab.dev/glossary/speed-to-lead">speed to lead</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">go <span class="pl-c1">test</span> ./...</pre></div>
+<h2 dir="auto">Licence</h2>
+<p dir="auto">MIT. Made by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, GTM engineering for B2B teams.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/outbound-funnel-metrics">github.com/jaizendra-netizen/outbound-funnel-metrics</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

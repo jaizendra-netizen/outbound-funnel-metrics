@@ -1,0 +1,10 @@
+{
+  "name": "outbound-funnel-metrics",
+  "description": "Go CLI that turns per-campaign stage counts (signals, leads, contacted, replies, positive replies, meetings) into conversion rates for every funnel stage.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
